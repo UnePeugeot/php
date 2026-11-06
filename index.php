@@ -6,26 +6,19 @@
         <title>Document</title>
     </head>
     <body>
-        Hello World!
-        <?php
-        $nom = "John";
-        echo "<h2>Bonjour ".$nom."!</h2>";
-        $x = 5;
-        $y = 10;
-        $z = $x + $y;
-        if ($z >10) {
-            echo "<p>$z est supérieur à 10</p>";
-        } else {
-            echo "<p>$z est inférieur ou égal à 10</p>";
-        }
-
-        $tableau = array("pomme", "banane", "cerise");
-        foreach ($tableau as $fruit) {
-            echo "<p>$fruit</p>";
-        }
-
-
-        
-        ?>
+<form action="traitement.php" method="post">
+    <label for="name">Nom:</label>
+    <input type="text" id="name" name="name"><br/>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email"><br/>
+    <label for="password">Mot de passe:</label> 
+    <input type="password" name="password"><br/>
+    <select name = "couleur"><br/>
+        <option value="rouge">Rouge</option>
+        <option value="vert">Vert</option>
+        <option value="bleu">Bleu</option>
+    </select>
+    <input type="submit" value="Valider">   
+</form>
     </body>
 </html>
