@@ -21,11 +21,21 @@ echo "<select name=Formation>";
  while($enreg=$stmt->fetch()) {
 echo "<option value=".$enreg->numero.">".$enreg->libelle."</option>";
 }
-
-
-
 echo "</select>";
+echo "<input type=submit name=bouton value=Soumettre/>";
 echo "</form>";
+
+if(isset($_POST['bouton'])){
+    $stmt=$connexion->prepare('SELECT intitule FROM `action`;');
+    $stmt->setFetchMode(PDO::FETCH_OBJ);
+    $stmt->execute();
+}
+
+echo "<table border=1>";
+while($enreg=$stmt->fetch()) {
+    echo "<tr><td>".$enreg->intitule."</td></tr>";
+}
+echo "</table>";
 ?>
 
 </body>
