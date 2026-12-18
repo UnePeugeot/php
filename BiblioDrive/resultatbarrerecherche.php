@@ -1,5 +1,5 @@
 <?php
-    $search = trim($_POST['search']);
+    $search = ($_POST['search']);
 
     require_once("connexion.php");
     $stmt=$connexion->prepare("select l.titre from livre l inner join auteur a on a.noauteur = l.noauteur where a.nom = :nom or a.prenom = :prenom;");
@@ -10,6 +10,7 @@
     ]);
 
     while($enreg=$stmt->fetch()) {
+        echo <a href=>
         echo "<div width=100% class=mb-2>".$enreg->titre."</div>";
     }
-?>  
+?>
