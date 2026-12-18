@@ -10,7 +10,6 @@
     ]);
 
     while($enreg=$stmt->fetch()) {
-        echo <a href=>
-        echo "<div width=100% class=mb-2>".$enreg->titre."</div>";
+        echo "<div width=100% class=mb-4> <a href=desclivre.php> ".$enreg->titre."</a> </div>";
     }
 ?>
